@@ -1073,6 +1073,8 @@ class DAQ(Sensor):
         sample clock and start trigger.
         """
         try:
+            if hasattr(self, "daq_task"):
+                self.daq_task.close()
             self.NsampsPerDAQread: float = self.number_measurements
             self.daq_task = nidaqmx.Task()
             self._create_analog_input_channel()

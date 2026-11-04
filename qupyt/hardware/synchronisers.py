@@ -1640,7 +1640,9 @@ class PulseBlaster(Synchroniser):
         return f"Synchronizer of type PulseBlaster(configuration: {self.initial_configuration_dict}, channel_mapping: {self.channel_mapping})"
 
     def open(self) -> None:
-        self.configure_pb()
+        if not getattr(self, "_pb_open", False):
+            self.configure_pb()
+            self._pb_open = True
 
     def load_sequence(self, ps_yaml_file: str = "sequence_0.yaml") -> None:
         yaml_file = Path(ps_yaml_file)
@@ -1665,6 +1667,7 @@ class PulseBlaster(Synchroniser):
         # Close the communication with the PB board
         status = spapi.pb_close()
         self.error_catcher(status)
+        self._pb_open = False
 
     def run(self) -> None:
         """
