@@ -163,11 +163,11 @@ class Data(ConfigurationMixin):
                 target_array[i, ps_step, dynamic_step] += data[i :: self.reference_channels].sum(
                     axis=0
                 )
-            # np.save("C:/Users/ge54vec/.qupyt/data", self.data)
+            np.save("C:/Users/ge54vec/.qupyt/data", self.data)
         elif self.averaging_mode == "spread":
             for i in range(self.reference_channels):
                 target_array[i, ps_step, dynamic_step] += data[i :: self.reference_channels]
-                # np.save("C:/Users/ge54vec/.qupyt/data", self.data)
+            np.save("C:/Users/ge54vec/.qupyt/data", self.data)
 
     def _update_data_compressed(
         self,

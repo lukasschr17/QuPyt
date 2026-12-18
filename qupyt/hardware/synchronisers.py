@@ -1775,6 +1775,7 @@ class PulseBlaster(Synchroniser):
         for i, pulse_duration in zip(
             range(len(channel_bit_masks)), pulse_duration_list
         ):
+            pulse_duration = round(pulse_duration, 6)
             # All pulse duration checks in mus.
             if pulse_duration >= 0.01:
                 channel_bit_mask = channel_bit_masks[i]
@@ -1811,9 +1812,8 @@ class PulseBlaster(Synchroniser):
                         pulse_duration, 0.01)
                     channel_bit_mask = channel_bit_masks[i]
 
-                # Shortest minimum instruction time is 5 clock periods
-                # i.e. 10 ns for 500 MHz
-                pulse_duration = self.pb_min_instr_clk_cycles
+                # changed after T2 fail
+                pulse_duration = self.pb_min_instr_clk_cycles / self.samprate
 
             # Time resolution of PulseBlaster, given by 1/(clock frequency):
             # t_min = 1e3/self.samprate  # in ns
